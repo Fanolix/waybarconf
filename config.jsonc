@@ -1,0 +1,61 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 20,
+    "margin-top": 4,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 0, /* On gère les espaces via le CSS pour plus de précision */
+
+    "modules-left": ["hyprland/workspaces", "mpris"],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "network",
+        "custom/gpu",
+        "cpu",
+        "memory",
+        "custom/updates",
+        "pulseaudio",
+        "battery",
+        "tray"
+    ],
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "format": "{name}",
+        "all-outputs": true
+    },
+
+    "mpris": {
+        "format": "<span> 󰓇 {artist} - {title} </span>",
+        "max-length": 100, /* Augmenté pour laisser passer les titres longs */
+        "on-click": "playerctl play-pause"
+    },
+
+    "clock": {
+        "format": "{:%H:%M}"
+    },
+
+    "custom/updates": {
+        "format": "󰣇 {}", /* Logo Arch */
+        "exec": "checkupdates | wc -l",
+        "interval": 3600,
+        "on-click": "alacritty -e sudo pacman -Syu"
+    },
+
+    "network": {
+        "format-wifi": "󰇚{bandwidthDownBytes} 󰕒{bandwidthUpBytes}",
+        "interval": 2
+    },
+
+    "custom/gpu": {
+        "exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits",
+        "format": "󰢮 {}%",
+        "interval": 2
+    },
+
+    "cpu": { "format": " {usage}%" },
+    "memory": { "format": " {percentage}%" },
+    "pulseaudio": { "format": "󰕾 {volume}%" },
+    "battery": { "format": "{icon} {capacity}%", "format-icons": ["󰁺", "󰁾", "󰁹"] }
+}

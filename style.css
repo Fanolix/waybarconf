@@ -1,0 +1,55 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 10px; /* Plus fin */
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: rgba(15, 15, 15, 0.75); /* Assombri pour le flou */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px; /* Moins arrondi */
+    padding: 0 6px;
+    color: #fdf6e3;
+}
+
+/* On colle les workspaces */
+#workspaces button {
+    padding: 0 4px;
+    margin: 0;
+    color: rgba(253, 246, 227, 0.3);
+}
+
+#workspaces button.active {
+    color: #fdf6e3;
+}
+
+#workspaces button.urgent {
+    color: #e67e80;
+}
+
+/* Gestion fine des icônes et espaces */
+#mpris, #clock, #network, #custom-gpu, #cpu, #memory, #custom-updates, #pulseaudio, #battery {
+    padding: 0 6px;
+    margin: 0 2px;
+}
+
+/* Icône de musique un peu séparée */
+#mpris {
+    margin-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Logo Arch coloré très discrètement */
+#custom-updates {
+    color: #1793d1;
+}
+
+#tray {
+    margin-left: 4px;
+}

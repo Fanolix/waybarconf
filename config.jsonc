@@ -13,6 +13,7 @@
         "network",
         "custom/gpu",
         "cpu",
+        "disk",
         "memory",
         "custom/updates",
         "pulseaudio",
@@ -33,7 +34,15 @@
     },
 
     "clock": {
-        "format": "{:%H:%M}"
+        "format": "{:%H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+                    "mode"          : "year",
+                    "mode-mon-col"  : 3,
+                    "weeks-pos"     : "right",
+                    "on-scroll"     : 1
+                              }
+                    
     },
 
     "custom/updates": {
@@ -45,7 +54,9 @@
 
     "network": {
         "format-wifi": "󰇚{bandwidthDownBytes} 󰕒{bandwidthUpBytes}",
-        "interval": 2
+        "interval": 2,
+        "tooltip-format": "Connecté à {essid} : {signalStrength} à travers {ipaddr}",
+        "on-click": "nmcli -g ip4.address device show | head -n 1 | cut -d/ -f1 | wl-copy && notify-send 'IP Copiée'"
     },
 
     "custom/gpu": {
@@ -53,9 +64,27 @@
         "format": "󰢮 {}%",
         "interval": 2
     },
+    "disk": {
+        "interval": 30,
+        "format": " 󰋊 {free} ", // Affiche l'espace libre (ex: 150GB)
+        "path": "/",          // Le disque à surveiller (la racine)
+        "tooltip": true,
+        "tooltip-format": "{used} utilisés sur {total} au total sur {path}"
+    },
 
     "cpu": { "format": " {usage}%" },
     "memory": { "format": " {percentage}%" },
     "pulseaudio": { "format": "󰕾 {volume}%" },
-    "battery": { "format": "{icon} {capacity}%", "format-icons": ["󰁺", "󰁾", "󰁹"] }
+    "battery": {
+    "states": {
+        "warning": 30,
+        "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󱐋 {capacity}%", // L'icône quand tu branches le secteur
+    "format-plugged": " {capacity}%",  // Quand c'est plein mais branché
+    "format-alt": "{time} {icon}",
+    "format-icons": ["", "", "", "", ""], // De vide à plein
+    "tooltip": true
+}
 }
